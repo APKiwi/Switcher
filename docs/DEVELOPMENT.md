@@ -28,6 +28,11 @@ settings. `.github/dependabot.yml` sends one grouped pull request a month for th
 the only dependencies the package has. A SwiftPM dependency needs a `swift` entry there and a committed
 `Package.resolved`, which the dependency graph reads.
 
+The pre-commit hook scans staged changes with gitleaks to catch credentials before committing.
+Install it on macOS with `brew install gitleaks`. The fork's `secrets.yml` workflow scans the full Git
+history on pushes to `main` and on pull requests. A separate workflow avoids conflicts when integrating
+upstream CI changes.
+
 ## Diagnostic list mode
 
 Build and run the computed application list without registering hotkeys:

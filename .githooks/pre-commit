@@ -4,3 +4,12 @@ sh Scripts/check-agent-instructions.sh
 
 # Keep superpowers scratch untracked and unreferenced.
 sh Scripts/check-scratch.sh
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner --verbose
+elif [ "$(uname -s 2>/dev/null)" = Darwin ]; then
+  echo "pre-commit: gitleaks is required on macOS. Install it with 'brew install gitleaks'." >&2
+  exit 1
+else
+  echo "pre-commit: warning: gitleaks is unavailable. CI runs the full scan." >&2
+fi
