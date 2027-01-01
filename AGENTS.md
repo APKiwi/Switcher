@@ -4,16 +4,17 @@ Switcher is a small macOS Cmd+Tab replacement written in Swift. This repository 
 fork of `fad1/Switcher`. Project rules live here. Personal and tool-specific working rules belong outside
 the repository.
 
-## Required reading by task
+## Routing
 
 Read this file for every task, then read only the matching references before changing files.
 
-| Task | Required references |
+| Task | Go To |
 | --- | --- |
 | Architecture, hotkeys, window filtering, UI, preferences, or permissions | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Build, tests, diagnostics, signing, release tags, or upstream integration | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) |
 | Window acceptance or minimized-state decoding | [`Sources/SwitcherKernels/WindowFilterSpecs.md`](Sources/SwitcherKernels/WindowFilterSpecs.md), [`Sources/SwitcherKernels/MinimizedStateSpecs.md`](Sources/SwitcherKernels/MinimizedStateSpecs.md) |
 | User-facing behavior and supported shortcuts | [`README.md`](README.md) |
+| Resume a program | [docs/programs/README.md](docs/programs/README.md) |
 
 The code and executable kernel checks remain the final contract. Update the relevant reference when a durable
 behavior or workflow changes.
@@ -115,11 +116,11 @@ Building the bundle is allowed when relevant. Installing or opening it is a sepa
 
 `AGENTS.md` is the canonical tool-neutral root. `CLAUDE.md` is a thin import. The combined size of
 `AGENTS.md`, `AGENTS.override.md` when present, and `CLAUDE.md` must stay at or below 16 KiB. Put detailed
-reference material under `docs/` and link it from the task table.
+reference material under `docs/` and link it from the Routing table.
 
 `.claude/settings.json` and `.codex/hooks.json` are byte-identical active hook registrations. The Codex runtime
 file is `.codex/hooks.json`. Do not create `.codex/settings.json`. The pre-commit hook and CI run the same
-instruction-budget check. Do not bypass a failing hook.
+instruction check for size, import, routing and linked docs. It requires Node.js 22 or newer. Do not bypass a failing hook.
 
 ## Programs, docs and scratch
 
@@ -127,7 +128,7 @@ instruction-budget check. Do not bypass a failing hook.
   with each reason or gotcha next to the behaviour it explains. Delete superseded text, git history is the
   archive. Never name a doc by date.
 - Long-running program state lives in the owner's program store. Read it with gauge:program_get,
-  using the old tracker basename as its id when resuming. Follow docs/programs/README.md. Never commit
+  using the old tracker basename as its id when resuming. Follow the program guide. Never commit
   program state under docs/programs/.
 - Specs, plans, subagent ledgers and brainstorm output under `docs/superpowers/` and `.superpowers/` are
   local scratch. They are never committed, and no tracked file names a file inside them, whatever a skill

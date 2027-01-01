@@ -23,6 +23,7 @@ tests triad used by `WindowFilter` and `MinimizedState`. Keep the scenario lists
 ## CI and dependency updates
 
 CI runs the instruction harness checks, the build and the kernel checks on every push and pull request.
+The pre-commit hook and CI check root instruction size, the Claude import and the Routing table with Node.js 22 or newer.
 `scratch-check.yml` enforces the scratch rule. Dependabot alerts and security updates are on in the repository
 settings. `.github/dependabot.yml` sends one grouped pull request a month for the GitHub Actions the workflows use,
 the only dependencies the package has. A SwiftPM dependency needs a `swift` entry there and a committed
